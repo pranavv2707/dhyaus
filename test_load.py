@@ -3,7 +3,7 @@ import torch
 
 # Load the RemoteCLIP checkpoint into open_clip's CLIP architecture
 model, _, preprocess = open_clip.create_model_and_transforms('ViT-B-32')
-checkpoint = torch.load('checkpoints/RemoteCLIP-ViT-B-32.pt', map_location='cpu')
+checkpoint = torch.load('checkpoints/models--chendelong--RemoteCLIP/snapshots/bf1d8a3ccf2ddbf7c875705e46373bfe542bce38/RemoteCLIP-ViT-B-32.pt', map_location='cpu')
 model.load_state_dict(checkpoint)
 model.eval()
 

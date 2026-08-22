@@ -1,6 +1,5 @@
 """
 Dhyaus.
-Placeholder entry point.
 """
 def main():
     print("Hello sky")
