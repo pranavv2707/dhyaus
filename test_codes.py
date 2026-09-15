@@ -9,3 +9,11 @@ model.eval()
 
 print("Model loaded successfully")
 print(model)
+
+import torch
+import torch.nn.functional as F
+
+a = torch.tensor([1.0, 2.0, 3.0])
+b = torch.tensor([2.0, 4.0, 6.0])   # same direction, just scaled
+
+print(F.cosine_similarity(a, b, dim=0).item()) 
