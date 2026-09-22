@@ -25,3 +25,58 @@ To do that fast, we can't re-run the model on all 10,000 images every single tim
 - **Step A (do once, takes a while):** Run all ~10,000 images through the model *one time*, get each one's 512-number list, and save all those lists to a file on disk. This is called "building the index" or "embedding the dataset."
 - **Step B (happens every time someone searches):** When you type a sentence, convert *just that sentence* into its own 512-number list (fast, instant), then compare it against the 10,000 saved lists from Step A to find the closest matches.
 
+21.9.2026
+
+first tried loading the model, and then converted the image and the tokenised text into embeddings, then normalised them and then dotted them which is basically finding the cosine between them and then judged the cosine similarity for varies prompts and varies images.
+
+the image - prompt cosine similarities for a few images is as follows:
+
+# RESULTS FOR CHECKING WITH IMAGE VIADUCT_276.JPG WHICH IS A ROUNDABOUT
+The score for the text input: a photo of an airport is: 0.14588508009910583
+The score for the text input: a photo of a plane on a runway is: 0.062271878123283386
+The score for the text input: a photo of a forest is: 0.09243309497833252
+The score for the text input: a picture of a  ground is: 0.1739743947982788
+The score for the text input: a scenic river with a brige is: 0.12662789225578308
+The score for the text input: a brigdge is: 0.16943809390068054
+The score for the text input: a river is: 0.13012941181659698
+The score for the text input: a roads  is: 0.2650865912437439
+The score for the text input:  roundabout is: 0.29577386379241943
+The score for the text input: network fo roads is: 0.2597818970680237
+
+# RESULTS FOR CHECKING WITH IMAGE 00880.JPG WHICH IS A RIVER BRIDGE 
+The score for the text input: a photo of an airport is: 0.14858919382095337
+The score for the text input: a photo of a plane on a runway is: 0.09958380460739136
+The score for the text input: a photo of a forest is: 0.04585348814725876
+The score for the text input: a picture of a  ground is: 0.1626560389995575
+The score for the text input: a scenic river with a brige is: 0.25719720125198364
+The score for the text input: a brigdge is: 0.22355571389198303
+The score for the text input: a river is: 0.2128978967666626
+The score for the text input: a roads  is: 0.18867459893226624
+The score for the text input:  roundabout is: 0.1447007656097412
+The score for the text input: network fo roads is: 0.1772446185350418
+
+
+# THE JSON STRUCTURE FOR THE IMAGES: ( PARSED UNTIL CHAR 12470775 CUZ ITS REPEATED)
+` <class 'dict'> `
+dict_keys(['images', 'dataset'])
+[{'filename': 'airport_1.jpg',
+ 'imgid': 0,
+  'sentences': [
+    
+    {'tokens': ['many', 'planes', 'are', 'parked', 'next', 'to', 'a', 'long', 'building', 'in', 'an', 'airport'],
+     'raw': 'many planes are parked next to a long building in an airport .', 'imgid': 0, 'sentid': 0}, 
+
+     {'tokens': ['many', 'planes', 'are', 'parked', 'next', 'to', 'a', 'long', 'building', 'in', 'an', 'airport'], 
+     'raw': 'many planes are parked next to a long building in an airport .', 'imgid': 0, 'sentid': 1}, 
+
+     {'tokens': ['many', 'planes', 'are', 'parked', 'next', 'to', 'a', 'long', 'building', 'in', 'an', 'airport'], 
+     'raw': 'many planes are parked next to a long building in an airport .', 'imgid': 0, 'sentid': 2},
+
+      {'tokens': ['many', 'planes', 'are', 'parked', 'next', 'to', 'a', 'long', 'building', 'in', 'an', 'airport'],
+       'raw': 'many planes are parked next to a long building in an airport .', 'imgid': 0, 'sentid': 3},
+
+      {'tokens': ['many', 'planes', 'are', 'parked', 'next', 'to', 'a', 'long', 'building', 'in', 'an', 'airport'],
+       'raw': 'many planes are parked next to a long building in an airport .', 'imgid': 0, 'sentid': 4}],
+      
+       'split': 'train', 'sentids': [0, 1, 2, 3, 4]}]
+
