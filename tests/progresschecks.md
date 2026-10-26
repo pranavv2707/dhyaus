@@ -31,7 +31,7 @@ first tried loading the model, and then converted the image and the tokenised te
 
 the image - prompt cosine similarities for a few images is as follows:
 
-# RESULTS FOR CHECKING WITH IMAGE VIADUCT_276.JPG WHICH IS A ROUNDABOUT
+## RESULTS FOR CHECKING WITH IMAGE VIADUCT_276.JPG WHICH IS A ROUNDABOUT
 The score for the text input: a photo of an airport is: 0.14588508009910583
 The score for the text input: a photo of a plane on a runway is: 0.062271878123283386
 The score for the text input: a photo of a forest is: 0.09243309497833252
@@ -43,7 +43,7 @@ The score for the text input: a roads  is: 0.2650865912437439
 The score for the text input:  roundabout is: 0.29577386379241943
 The score for the text input: network fo roads is: 0.2597818970680237
 
-# RESULTS FOR CHECKING WITH IMAGE 00880.JPG WHICH IS A RIVER BRIDGE 
+## RESULTS FOR CHECKING WITH IMAGE 00880.JPG WHICH IS A RIVER BRIDGE 
 The score for the text input: a photo of an airport is: 0.14858919382095337
 The score for the text input: a photo of a plane on a runway is: 0.09958380460739136
 The score for the text input: a photo of a forest is: 0.04585348814725876
@@ -56,7 +56,7 @@ The score for the text input:  roundabout is: 0.1447007656097412
 The score for the text input: network fo roads is: 0.1772446185350418
 
 
-# THE JSON STRUCTURE FOR THE IMAGES: ( PARSED UNTIL CHAR 12470775 CUZ ITS REPEATED)
+## THE JSON STRUCTURE FOR THE IMAGES: ( PARSED UNTIL CHAR 12470775 CUZ ITS REPEATED)
 ` <class 'dict'> `
 dict_keys(['images', 'dataset'])
 [{'filename': 'airport_1.jpg',
