@@ -81,8 +81,14 @@ app.py             Streamlit demo
 - **Training overlap.** RemoteCLIP was trained on RSICD's training data, so demo queries that hit train images look better than real-world performance. The test-split numbers are the honest ones.
 - **Always returns top K.** FAISS has no concept of "no match", so an out-of-domain query still returns results, just with lower scores.
 - **Zero-shot.** The model isn't fine-tuned on RSICD here.
-- **Search is exact.** `IndexFlatIP` scans every vector, which is instant at this scale. A larger collection would call for an approximate index (IVF or HNSW).
+
 
 ## Stack
 
 PyTorch, OpenCLIP, RemoteCLIP, FAISS, Streamlit
+
+## Disclosure
+
+The code for the model was written by myself with the only AI usage being LLMs providing guidance for debugging, methodology chekcking and reference from the pre-existing paper RemoteCLIP: [A Vision Language Foundation
+Model for Remote Sensing](https://arxiv.org/pdf/2306.11029). 
+The Streamlit demo and well as parts of the README.md formatting were done with the help of LLMs. 
