@@ -5,3 +5,6 @@
 .DS_Store
 *.npy
 *.index
+__pycache__/
+*.json
+/results

@@ -4,7 +4,7 @@ import torch
 from PIL import Image
 import open_clip
 
-ckpt_path= 'checkpoints/models--chendelong--RemoteCLIP/snapshots/bf1d8a3ccf2ddbf7c875705e46373bfe542bce38/RemoteCLIP-ViT-B-32.pt'
+ckpt_path= ckpt_path = "checkpoints/RemoteCLIP-ViT-B-32.pt"
 model,_,preprocess_val=open_clip.create_model_and_transforms('ViT-B-32')
 model.load_state_dict(torch.load(ckpt_path, map_location='cpu'))
 print("RemoteCLIP checkpoint loaded successfully")
