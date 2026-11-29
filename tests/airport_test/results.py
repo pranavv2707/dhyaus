@@ -6,8 +6,8 @@ import os
 
 image_dir = 'data/rscid/RSICD_images'
 
-filenames = np.load('image_filenames.npy')
-query = np.load('query_embedding.npy')
+filenames = np.load('npy_files/image_filenames.npy')
+query = np.load('npy_files/query_embedding.npy')
 
 import faiss
 index = faiss.read_index('rscid.index')

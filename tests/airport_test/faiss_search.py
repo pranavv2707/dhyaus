@@ -3,8 +3,8 @@ import numpy as np
 import faiss
 
 index = faiss.read_index('rscid.index')
-filenames = np.load('image_filenames.npy')
-query = np.load('query_embedding.npy')
+filenames = np.load('npy_files/image_filenames.npy')
+query = np.load('npy_files/query_embedding.npy')
 
 scores, indices = index.search(query, 5)
 
